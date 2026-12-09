@@ -29,6 +29,10 @@ Peta latar (tile OSM) butuh internet. Tanpa internet, latar peta kosong, tetapi 
 
 ## 2. Simulasi singkat
 
+**Video simulasi:** [Tonton di Google Drive](LINK_GOOGLE_DRIVE_DI_SINI)
+
+Langkah yang ditunjukkan di video:
+
 1. Klik **PENS** sebagai titik jemput, lalu klik **Asrama Haji**, **Hang Tuah**, **Term. Keputih** sebagai titik antar.
 2. Tekan **Sesuai Urutan** (5,45 km), lalu **Otomatis (Greedy)** (7,15 km).
 3. Tekan **Bandingkan**: ketiga rute digambar bersamaan, dan panel menjelaskan kenapa greedy kalah 1,70 km.
