@@ -1,2 +1,0 @@
-tkintermapview>=1.29
-Pillow>=10.0
