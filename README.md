@@ -6,7 +6,7 @@ Nama: Benjamin Sampurna · NRP: 5024251023
 Satu kurir, satu titik jemput, beberapa titik antar. Aplikasi menjawab dua pertanyaan:
 **lewat jalan mana**, dan **titik mana yang didatangi lebih dulu**. Mirip fitur multi tujuan di Grab/Gojek.
 
-Peta memakai OpenStreetMap dan berisi 15 lokasi di sekitar ITS Surabaya yang terhubung 24 ruas jalan.
+Peta memakai OpenStreetMap dan berisi 27 lokasi di Surabaya, dari kawasan ITS dan Keputih sampai Unair, RSUD Dr. Soetomo, Tunjungan Plaza, dan Kenjeran, yang terhubung 49 ruas jalan. MERR digambar sebagai ruas jalan panjang di selatan dengan dua titik (Semolowaru dan Medokan), karena berupa jalan, bukan satu tempat.
 
 ---
 
@@ -45,8 +45,8 @@ navigasi/
 ├── requirements.txt       # tkintermapview, Pillow
 ├── test_project.py        # 11 uji, sebagian dicocokkan dengan tabel di slide
 ├── data/
-│   ├── lokasi.csv         # id, nama, lat, lon   (15 simpul)
-│   └── jalan.csv          # dari, ke, km         (24 sisi tak berarah)
+│   ├── lokasi.csv         # id, nama, lat, lon   (27 simpul)
+│   └── jalan.csv          # dari, ke, km         (49 sisi tak berarah)
 ├── backend/
 │   ├── graf.py            # kelas Graf (adjacency list) + pemuat CSV
 │   ├── dijkstra.py        # Dijkstra + rekonstruksi jalur + log per iterasi
@@ -137,7 +137,7 @@ Tangkapan layar di bawah diambil tanpa koneksi internet, jadi latar petanya koso
 G.adj = {"pens": [("mulyosari", 1.12), ("bundaran-its", 0.57), ...], ...}
 ```
 
-Peta jalan adalah **graf jarang** (rata-rata 3 tetangga per simpul), jadi adjacency list (memori O(V + E)) lebih hemat daripada adjacency matrix (O(V²)). Graf **tak berarah**: setiap ruas dicatat di kedua arah (`tambah_sisi`).
+Peta jalan adalah **graf jarang** (rata-rata 3,6 tetangga per simpul), jadi adjacency list (memori O(V + E)) lebih hemat daripada adjacency matrix (O(V²)). Graf **tak berarah**: setiap ruas dicatat di kedua arah (`tambah_sisi`).
 
 ### 7.2 Dijkstra, jalan antara dua titik (`backend/dijkstra.py`)
 
@@ -195,14 +195,14 @@ Dari PENS, Hang Tuah (1,93 km) hanya **10 meter** lebih dekat daripada Asrama Ha
 |---|---|---|---|
 | Struktur bantu | queue (`deque`) | stack / rekursi | min-heap |
 | Urutan | selapis demi selapis | sedalam mungkin lalu mundur | sisi termurah ke luar pohon |
-| Hasil di aplikasi | urutan + lapis (jumlah ruas minimum) | urutan + isi stack tiap langkah | 14 sisi (V−1), total km |
+| Hasil di aplikasi | urutan + lapis (jumlah ruas minimum) | urutan + isi stack tiap langkah | 26 sisi (V−1), total km |
 | Kompleksitas | O(V + E) | O(V + E) | O(E log V) |
 
 BFS memberi jalur dengan **jumlah ruas** paling sedikit, bukan km paling pendek. Itulah alasan navigasi memakai Dijkstra. MST meminimalkan **total panjang jaringan**, bukan jarak dari satu sumber, sehingga pohonnya berbeda dari pohon Dijkstra.
 
 ## 8. Catatan penting
 
-* **Data peta.** Koordinat 15 lokasi adalah perkiraan di sekitar ITS. Bobot ruas (`km` di `jalan.csv`) dihitung dari jarak garis lurus (haversine) antara dua lokasi yang dianggap terhubung jalan, karena garis yang digambar juga lurus. Lokasi atau jalan bisa ditambah lewat CSV tanpa mengubah kode.
+* **Data peta.** Koordinat 27 lokasi adalah perkiraan. Bobot ruas (`km` di `jalan.csv`) dihitung dari jarak garis lurus (haversine) antara dua lokasi yang dianggap terhubung jalan, karena garis yang digambar juga lurus. Lokasi atau jalan bisa ditambah lewat CSV tanpa mengubah kode.
 * **Kenapa memakai `dict`, `heapq`, dan `deque`.** Project 2 membebaskan stack, dan kode di slide pertemuan 12–13 juga memakai ketiganya. Logika algoritmanya (relaksasi, rekonstruksi jalur, greedy, backtracking, BFS/DFS, Prim) tetap ditulis sendiri.
 * **Seri jarak di greedy.** Bila dua tujuan sama dekat, yang dipilih adalah yang lebih dulu diklik.
 * **Batas tujuan.** UI membatasi 6 titik antar (6! = 720 permutasi untuk brute force), sedangkan backend sanggup sampai 8.

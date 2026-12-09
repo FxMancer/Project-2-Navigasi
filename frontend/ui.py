@@ -69,7 +69,7 @@ class Aplikasi(tk.Tk):
         self._buat_ui()
         self._gambar_graf()
         self._perbarui_status()
-        self.after(300, self._pas_peta)
+        self.after(600, self._pas_peta)
         self._log("muat_graf", "graf", None,
                   "{} lokasi, {} ruas jalan dimuat".format(G.jumlah_simpul(), G.jumlah_sisi()))
 
@@ -263,9 +263,19 @@ class Aplikasi(tk.Tk):
         """Zoom peta supaya semua lokasi terlihat (dengan sedikit ruang tepi)."""
         lat = [self.G.koordinat(s)[0] for s in self.G.simpul()]
         lon = [self.G.koordinat(s)[1] for s in self.G.simpul()]
-        self.peta.set_position((max(lat) + min(lat)) / 2 + 0.0008, (max(lon) + min(lon)) / 2)
-        # zoom tile OSM selalu bulat: 15 pas untuk layar >= 1600 px, 14 untuk layar kecil
-        self.peta.set_zoom(15 if self.peta.winfo_width() >= 760 else 14)
+        self.peta.set_position((max(lat) + min(lat)) / 2, (max(lon) + min(lon)) / 2)
+        # zoom tile OSM selalu bulat: pilih zoom terbesar yang masih memuat semua lokasi
+        self.update_idletasks()
+        lebar = max(self.peta.winfo_width(), 400) - 120
+        tinggi = max(self.peta.winfo_height(), 300) - 80
+        zoom = 12
+        for z in range(16, 11, -1):
+            px_per_derajat = 256 * (2 ** z) / 360
+            if (max(lon) - min(lon)) * px_per_derajat <= lebar and \
+               (max(lat) - min(lat)) * px_per_derajat <= tinggi:
+                zoom = z
+                break
+        self.peta.set_zoom(zoom)
 
     def _naikkan_penanda(self):
         self.peta.canvas.tag_raise("marker")
