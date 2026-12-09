@@ -29,7 +29,7 @@ Peta latar (tile OSM) butuh internet. Tanpa internet, latar peta kosong, tetapi 
 
 ## 2. Simulasi singkat
 
-**Video contoh simulasi:** [Tonton di Google Drive](LINK_GOOGLE_DRIVE_DI_SINI)
+**Video contoh simulasi:** [Tonton di Google Drive](https://drive.google.com/file/d/1ttyVmaF3Xo9Tvy9pecKLNvplEIXp4VqF/view?usp=sharing)
 
 Langkah yang ditunjukkan di video:
 
@@ -39,7 +39,7 @@ Langkah yang ditunjukkan di video:
 4. Buka tab **Dijkstra (langkah)** lalu tekan **Putar otomatis** untuk melihat simpul dikunci satu per satu.
 5. Buka tab **Graph** lalu jalankan **BFS**, **DFS**, dan **MST (Prim)**.
 
-Hasil tiap langkah ada di bagian [Tangkapan layar](#6-tangkapan-layar).
+Hasil tiap langkah ada di bagian [Screenshot](#6-tangkapan-layar).
 
 ## 3. Struktur folder
 
