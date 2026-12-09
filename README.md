@@ -119,7 +119,7 @@ Panel **COMMAND** di bawah mencatat setiap perintah, modul, dan waktu eksekusiny
 
 ## 6. Screenshot
 
-Tangkapan layar di bawah diambil tanpa koneksi internet, jadi latar petanya kosong. Screenshot contoh simulasi kasus 
+Screenshot contoh simulasi kasus 
 
 | Sesuai Urutan | Greedy |
 |---|---|
