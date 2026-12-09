@@ -29,7 +29,7 @@ Peta latar (tile OSM) butuh internet. Tanpa internet, latar peta kosong, tetapi 
 
 ## 2. Simulasi singkat
 
-**Video simulasi:** [Tonton di Google Drive](LINK_GOOGLE_DRIVE_DI_SINI)
+**Video contoh simulasi:** [Tonton di Google Drive](LINK_GOOGLE_DRIVE_DI_SINI)
 
 Langkah yang ditunjukkan di video:
 
@@ -117,9 +117,9 @@ sequenceDiagram
 
 Panel **COMMAND** di bawah mencatat setiap perintah, modul, dan waktu eksekusinya, sama seperti Project 1.
 
-## 6. Tangkapan layar
+## 6. Screenshot
 
-Tangkapan layar di bawah diambil tanpa koneksi internet, jadi latar petanya kosong.
+Tangkapan layar di bawah diambil tanpa koneksi internet, jadi latar petanya kosong. Screenshot contoh simulasi kasus 
 
 | Sesuai Urutan | Greedy |
 |---|---|
